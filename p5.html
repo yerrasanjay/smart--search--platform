@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Food Apps</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ff512f, #dd2476);
+    text-align: center;
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+.search-container {
+    margin: 30px;
+}
+
+input {
+    width: 300px;
+    padding: 10px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    background: #000;
+    color: white;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+button:hover {
+    background: #333;
+}
+
+#suggestions {
+    list-style: none;
+    padding: 0;
+    margin: 10px auto 0 auto;
+    width: 300px;
+    background: white;
+    color: black;
+    border-radius: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+#suggestions li {
+    padding: 8px;
+    cursor: pointer;
+}
+
+#suggestions li:hover {
+    background: #ddd;
+}
+
+.apps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.apps a img {
+    width: 150px;
+    margin: 15px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.apps a img:hover {
+    transform: scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<h1>🍔 ALL FOOD APPS</h1>
+
+<div class="search-container">
+    <input type="text" id="searchBox" placeholder="Search food app..." onkeyup="showSuggestions(event)">
+    <button onclick="searchApp()">Search</button>
+    <ul id="suggestions"></ul>
+</div>
+
+<div class="apps" id="appContainer">
+
+    <a href="https://login.dominos.com/my.policy" target="_blank" data-app="dominos">
+        <img src="images/food/dominos.jpg" alt="Dominos">
+    </a>
+
+    <a href="https://www.pizzahut.co.in/account/otp" target="_blank" data-app="pizzahut">
+        <img src="images/food/pizzahut.jpg" alt="PizzaHut">
+    </a>
+
+    <a href="https://www.swiggy.com/restaurants" target="_blank" data-app="swiggy">
+        <img src="images/food/swiggy.jpg" alt="Swiggy">
+    </a>
+
+    <a href="https://www.zomato.com/hyderabad/delivery/" target="_blank" data-app="zomato">
+        <img src="images/food/zomato.jpg" alt="Zomato">
+    </a>
+
+    <a href="https://blinkit.com/" target="_blank" data-app="blinkit">
+        <img src="images/food/blinkit.jpg" alt="Blinkit">
+    </a>
+
+    <a href="https://www.zepto.com/" target="_blank" data-app="zepto">
+        <img src="images/food/zepto.jpg" alt="Zepto">
+    </a>
+
+    <a href="https://www.bigbasket.com/" target="_blank" data-app="bigbasket">
+        <img src="images/food/bigbasket.jpg" alt="BigBasket">
+    </a>
+
+</div>
+
+<script>
+const apps = {
+    "dominos": "https://login.dominos.com/my.policy",
+    "pizzahut": "https://www.pizzahut.co.in/account/otp",
+    "swiggy": "https://www.swiggy.com/restaurants",
+    "zomato": "https://www.zomato.com/hyderabad/delivery/",
+    "blinkit": "https://blinkit.com/",
+    "zepto": "https://www.zepto.com/",
+    "bigbasket": "https://www.bigbasket.com/"
+};
+
+function showSuggestions(event) {
+    const input = document.getElementById("searchBox").value.toLowerCase();
+    const suggestionBox = document.getElementById("suggestions");
+    const appContainer = document.getElementById("appContainer");
+    suggestionBox.innerHTML = "";
+
+    const allApps = appContainer.querySelectorAll("a");
+    let firstMatch = null;
+    let matchFound = false;
+
+    allApps.forEach(appEl => {
+        const appName = appEl.getAttribute("data-app");
+
+        if (appName.includes(input) && input !== "") {
+            appEl.style.display = "block";
+            if (!firstMatch) firstMatch = appName;
+            matchFound = true;
+
+            const li = document.createElement("li");
+            li.textContent = appName;
+            li.onclick = function() {
+                document.getElementById("searchBox").value = appName;
+                suggestionBox.innerHTML = "";
+                searchApp();
+            };
+            suggestionBox.appendChild(li);
+        } else {
+            appEl.style.display = "none";
+        }
+    });
+
+    if (!matchFound && input !== "") {
+        const li = document.createElement("li");
+        li.textContent = "No matching app found";
+        li.style.cursor = "default";
+        suggestionBox.appendChild(li);
+    }
+
+    if (event.key === "Enter") {
+        if (firstMatch) {
+            document.getElementById("searchBox").value = firstMatch;
+        }
+        searchApp();
+        suggestionBox.innerHTML = "";
+    }
+}
+
+function searchApp() {
+    const input = document.getElementById("searchBox").value.toLowerCase();
+    if (apps[input]) {
+        window.open(apps[input], "_blank");
+    } else {
+        alert("App not found!");
+    }
+}
+</script>
+
+</body>
+</html>
